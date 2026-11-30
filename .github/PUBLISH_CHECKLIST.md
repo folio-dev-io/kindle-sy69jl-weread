@@ -21,7 +21,7 @@
 | 密码 / Token 扫描 | ✅ | `ghp_` / `AKIA` / `xox` 等前缀 0 命中 |
 | PEM / OpenSSH 私钥 | ✅ | 0 命中 |
 | keystore（`.p12` / `.jks`） | ✅ | 已被 `.gitignore` 排除，未入库 |
-| ADB 密钥 | ✅ | `adbkey` 仅在 `.gitignore` 规则中出现 |
+| ADB 密钥 | ✅ | 相关关键字仅在 `.gitignore` 规则中出现，仓库内无密钥文件 |
 | Git 历史中是否曾出现敏感信息 | ✅ | 首次提交即为清洁状态，只有一个 commit |
 
 > 关键：**敏感信息一旦进入 commit，即使之后删除，历史里仍然存在。** 本项目在第一次 `git add` 之前完成全部脱敏，历史干净。
