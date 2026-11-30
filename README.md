@@ -154,7 +154,7 @@ kindle-sy69jl-weread/
 ## 八、许可证
 
 - 自编代码（`launcher/`、`scripts/`）：**MIT**，见 [LICENSE](LICENSE)
-- 自编文档（`docs/`、README）：**CC BY 4.0**，见 [LICENSE-DOCS](LICENSE-DOCS)
+- 自编文档（`docs/`、README）：**CC BY 4.0**，见 [docs/LICENSE-CC-BY-4.0.txt](docs/LICENSE-CC-BY-4.0.txt)
 - 第三方组件与参考项目：见 [third-party/REFERENCES.md](third-party/REFERENCES.md)
 
 本项目与 Amazon、腾讯无关，未获其授权或背书。Kindle、Fire OS 是 Amazon 的商标；微信读书是腾讯的产品。仓库中不包含任何一方的专有二进制。

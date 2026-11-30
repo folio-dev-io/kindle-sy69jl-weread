@@ -114,7 +114,7 @@ Start with [docs/00-project-overview.md](docs/00-project-overview.md), then read
 ## License
 
 - Code (`launcher/`, `scripts/`): **MIT** — see [LICENSE](LICENSE)
-- Documentation (`docs/`, READMEs): **CC BY 4.0** — see [LICENSE-DOCS](LICENSE-DOCS)
+- Documentation (`docs/`, READMEs): **CC BY 4.0** — see [docs/LICENSE-CC-BY-4.0.txt](docs/LICENSE-CC-BY-4.0.txt)
 - Third-party references: [third-party/REFERENCES.md](third-party/REFERENCES.md)
 
 Not affiliated with or endorsed by Amazon or Tencent. Kindle and Fire OS are trademarks of Amazon; WeRead is a Tencent product. No proprietary binaries are distributed here.
