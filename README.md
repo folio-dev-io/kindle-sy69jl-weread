@@ -4,7 +4,7 @@
 
 本项目**不刷机、不换系统、不碰 U-Boot 环境、不动 Fuse**，完整保留 Amazon 原厂 Fire OS 与 E-Ink 显示栈，只做三件事：
 
-1. 通过 UART 拿到一个 Android `shell` 域的命令通道；
+1. 通过 UART 拿到一个 Android console（uid 0，但 SELinux 域为 `shell`，是受限 root）；
 2. 用 `pm` 的 stdin 流式安装把微信读书装进去；
 3. 写一个极轻量的启动器，让它开机自动进微信读书，并顺带恢复 USB ADB。
 

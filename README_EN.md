@@ -4,7 +4,7 @@ A field report and working toolchain for converting a 2017 **Kindle SY69JL "Migu
 
 No custom ROM. No bootloader unlock. No `fuse` writes. The stock Amazon Fire OS and its E-Ink display stack are left intact. Only three things are added:
 
-1. a `shell`-domain command channel over **UART**;
+1. an Android console over **UART** (uid 0, but inside the `shell` SELinux domain — a restricted root);
 2. WeRead installed through `pm` **streaming install from stdin**;
 3. a tiny launcher that starts WeRead at boot and re-enables **USB ADB** on the way.
 
