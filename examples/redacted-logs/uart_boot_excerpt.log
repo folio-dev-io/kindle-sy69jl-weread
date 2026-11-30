@@ -1,0 +1,80 @@
+# U-Boot 启动片段（脱敏）
+# 来源：SY69JL 实机 UART 抓取，115200 8N1
+# 已替换：设备序列号 / MAC / IP / 本机路径
+#
+Secure boot enabled
+
+
+HAB Configuration: 0xcc, HAB State: 0x99
+
+No HAB Events Found!
+
+
+...
+
+Secure boot enabled
+
+
+HAB Configuration: 0xcc, HAB State: 0x99
+
+No HAB Events Found!
+
+
+HAB success!
+
+Passed HAB authentication!
+
+
+
+U-Boot 2014.04-g4149b2b (Nov 21 2017 - 19:04:04), Build: jenkins-fireos-main-dev-patch-build-46292
+
+
+CPU:   Freescale i.MX6SL rev1.3 at 792 MHz
+
+CPU:   Temperature 37 C, calibration data: 0x5784f75f
+
+Reset cause: unknown reset
+
+......?????)
+DRAM:  512 MiB
+
+MMC:   ........
+[22:52:39.725] In:    serial
+
+Out:   serial
+
+Err:   serial
+
+REBOOTMODE: 13
+
+......
+[22:52:41.755] ... 0 
+
+mmc1(part 0) is current device
+
+...Certificate authenticated
+
+==============
+
+Image Metadata
+
+==============
+
+product:eanab
+
+signer:CodeSigner
+
+Image AUTHENTICATED with PRODUCTION certificate
+
+kernel   @ 82808000 (4819728)
+
+ramdisk  @ 83800000 (763504)
+
+fdt      @ 83700000 (34650)
+
+.....?(h???????ttymxc0,115200 init=/init androidboot.console=ttymxc0 consoleblank=0 androidboot.hardware=freescale androidboot.selinux=enforcing uart_at_4M androidboot.serialno=[REDACTED_DEVICE_SERIAL] androidboot.unlocked_kernel=false androidboot.prod=1
+
+   Using Device Tree in place at 83700000, end 8370b759
+
+. done, booting the kernel.
+[    0.000000] Booting Linux on physical CPU 0x0

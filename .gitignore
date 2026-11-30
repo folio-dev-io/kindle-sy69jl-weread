@@ -1,0 +1,66 @@
+# --- 认证与密钥：任何情况下都不入库 ---
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.jks
+*.keystore
+adbkey
+adbkey.pub
+id_rsa*
+*.token
+secrets.*
+credentials.*
+
+# --- 设备与系统数据库（含账号、Wi-Fi、序列号）---
+*.sqlite
+*.db
+settings.db
+packages.xml
+appwidgets.xml
+
+# --- 固件、APK、二进制：不公开分发 ---
+*.apk
+*.apks
+*.img
+*.bin
+*.elf
+*.so
+*.mbn
+*.mboot
+*.u-boot
+boot.img
+system.img
+recovery.img
+mboot.bin
+spl.imx
+*.zip
+!examples/**/*.zip
+
+# --- 原始日志与抓包（未脱敏，禁止入库）---
+raw/
+private/
+*.log
+!examples/redacted-logs/*.log
+
+# --- 本机路径与临时产物 ---
+build/
+dist/
+out/
+*.pyc
+__pycache__/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*~
+
+# --- 大文件兜底 ---
+*.png
+!examples/sanitized-screenshots/*.png
+*.jpg
+!examples/sanitized-screenshots/*.jpg

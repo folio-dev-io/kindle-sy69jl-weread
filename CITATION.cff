@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you reference this work, please cite it as below."
+title: "Kindle SY69JL WeRead E-Ink Reader: a reversible, no-flash conversion"
+abstract: >-
+  A field report and toolchain for turning a Kindle SY69JL (KFBJWI / eanab,
+  i.MX6SL, Fire OS 5.7.2.8 / Android 5.1.1) into a single-purpose WeRead e-ink
+  reader without flashing any partition: UART shell access, streaming APK
+  installation via pm stdin, a minimal boot launcher, USB ADB self-recovery,
+  and measured E-Ink waveform / ghosting behaviour.
+authors:
+  - name: "kindle-sy69jl-weread contributors"
+version: "1.0.0"
+date-released: "2026-11-28"
+license: MIT
+license-url: "https://github.com/<owner>/kindle-sy69jl-weread/blob/main/LICENSE"
+repository-code: "https://github.com/<owner>/kindle-sy69jl-weread"
+keywords:
+  - kindle
+  - sy69jl
+  - kfbjwi
+  - eanab
+  - imx6sl
+  - e-ink
+  - android-5-1
+  - fire-os
+  - weread
+  - uart
+  - adb
+  - ghosting
+  - waveform

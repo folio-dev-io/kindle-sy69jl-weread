@@ -1,0 +1,14 @@
+# 启动器开机日志（v1.9，完整未删节）
+# 路径：/sdcard/Android/data/com.kindleboot.launcher/files/boot.log
+# 说明：START 显示 adb_enabled 初值为 0，END 显示 3.096 s 后 adbd 起来
+#
+11-28 22:54:19.533 KindleAdbBootstrap boot: HomeActivity shown, weread will auto-launch
+
+11-28 22:54:19.536 KindleAdbBootstrap BOOT_COMPLETED home=true -> adb bootstrap scheduled
+
+11-28 22:54:19.541 KindleAdbBootstrap thread start
+
+11-28 22:54:19.578 KindleAdbBootstrap START adb_enabled=0 adbd=stopped
+
+11-28 22:54:22.655 KindleAdbBootstrap END after=1 adbd=running sys.usb=mtp,adb persist.usb=mtp,adb state=mtp,adb success=true cost=3096ms
+
