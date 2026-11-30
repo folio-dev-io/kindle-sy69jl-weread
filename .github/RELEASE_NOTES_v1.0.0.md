@@ -1,6 +1,6 @@
 # Kindle SY69JL WeRead E-Ink Reader — Initial Public Release
 
-**v1.0.0 / launcher v1.9 (versionCode 10) / 2026-11-28**
+**v1.0.0 / launcher v1.9 (versionCode 10) / 2026-11-30**
 
 把一个 Kindle SY69JL 咪咕版改造成开机直入微信读书的专用墨水屏阅读器，全程不刷机、不碰 Fuse、不改 U-Boot 环境。
 
@@ -113,13 +113,13 @@ adb uninstall com.tencent.weread.eink
 | 构建产物大小 | 29,075 B |
 | 签名 | 自签名（使用者需自备 keystore） |
 
-变更记录见 [CHANGELOG.md](../CHANGELOG.md)。
+变更记录见 [CHANGELOG.md](https://github.com/folio-dev-io/kindle-sy69jl-weread/blob/main/CHANGELOG.md)。
 
 ---
 
 ## 致谢
 
-感谢公开分享 Kindle 咪咕版资料的各位作者。本项目的所有源码为自行编写，调研阶段参考的仓库与许可证情况见 [third-party/REFERENCES.md](../third-party/REFERENCES.md)。
+感谢公开分享 Kindle 咪咕版资料的各位作者。本项目的所有源码为自行编写，调研阶段参考的仓库与许可证情况见 [third-party/REFERENCES.md](https://github.com/folio-dev-io/kindle-sy69jl-weread/blob/main/third-party/REFERENCES.md)。
 
 ---
 
