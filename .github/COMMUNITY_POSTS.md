@@ -1,7 +1,6 @@
 # 社区分享草稿
 
 > 用途：仓库公开发布后，按渠道投放。**每个渠道先读规则再发，不要批量复制粘贴。**
-> 发布前请把 `<owner>` 替换为实际 GitHub 用户名。
 
 ---
 
@@ -44,7 +43,7 @@ Known limits, stated plainly: WeRead is pinned to 1.0.0 (1.9.x fails with
 INSTALL_FAILED_DEXOPT on 498 MB RAM; 1.9.9+ needs minSdk 23), there is no
 automatic ghosting cleanup, and the default launcher cannot be replaced.
 
-Docs + source: https://github.com/<owner>/kindle-sy69jl-weread
+Docs + source: https://github.com/folio-dev-io/kindle-sy69jl-weread
 
 Happy to answer questions about the UART pinout or the ADB bootstrap.
 ```
@@ -90,7 +89,7 @@ and wrote a small launcher so it boots straight into the app.
 It also re-enables USB ADB on every boot, because Amazon's boot script strips it.
 
 Full write-up with the measured E-Ink waveform data (DU 257 vs GC16, ghosting,
-68 s boot timeout): https://github.com/<owner>/kindle-sy69jl-weread
+68 s boot timeout): https://github.com/folio-dev-io/kindle-sy69jl-weread
 
 Caveat: WeRead is stuck at 1.0.0 on this hardware, and you have to solder to
 UART to start. Not a beginner project.
@@ -129,7 +128,7 @@ UART to start. Not a beginner project.
   手动清，最快的方式是短按电源休眠再唤醒。
 - 断电后必须按住电源约 10 秒才能开机，短按没用。
 
-完整文档 18 篇 + 源码 + 脱敏日志：https://github.com/<owner>/kindle-sy69jl-weread
+完整文档 18 篇 + 源码 + 脱敏日志：https://github.com/folio-dev-io/kindle-sy69jl-weread
 
 有同型号设备想复现的，先看 docs/15（项目历史，含四个被推翻的结论），能少走
 很多弯路。

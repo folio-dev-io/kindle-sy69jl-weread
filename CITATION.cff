@@ -12,8 +12,8 @@ authors:
 version: "1.0.0"
 date-released: "2026-11-28"
 license: MIT
-license-url: "https://github.com/<owner>/kindle-sy69jl-weread/blob/main/LICENSE"
-repository-code: "https://github.com/<owner>/kindle-sy69jl-weread"
+license-url: "https://github.com/folio-dev-io/kindle-sy69jl-weread/blob/main/LICENSE"
+repository-code: "https://github.com/folio-dev-io/kindle-sy69jl-weread"
 keywords:
   - kindle
   - sy69jl
