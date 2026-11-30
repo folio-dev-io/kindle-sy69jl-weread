@@ -1,5 +1,18 @@
 # NOTICE
 
+## 许可证范围
+
+本仓库使用**双许可证**，按内容类型分别适用：
+
+| 内容 | 许可证 | 文件 |
+|---|---|---|
+| 原创代码（`launcher/`、`scripts/`） | **MIT** | [`LICENSE`](LICENSE) |
+| 原创文档（`docs/`、`README.md`、`README_EN.md`、各目录说明） | **CC BY 4.0** | [`docs/LICENSE-CC-BY-4.0.txt`](docs/LICENSE-CC-BY-4.0.txt) |
+
+第三方项目只做引用、未复制代码，其许可证见 [`third-party/REFERENCES.md`](third-party/REFERENCES.md)。
+
+本仓库不包含任何第三方专有二进制。
+
 ## 商标
 
 - **Kindle**、**Fire OS**、**Amazon** 是 Amazon.com, Inc. 或其关联公司的商标。
