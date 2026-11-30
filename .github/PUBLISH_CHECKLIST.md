@@ -22,7 +22,7 @@
 | PEM / OpenSSH 私钥 | ✅ | 0 命中 |
 | keystore（`.p12` / `.jks`） | ✅ | 已被 `.gitignore` 排除，未入库 |
 | ADB 密钥 | ✅ | 相关关键字仅在 `.gitignore` 规则中出现，仓库内无密钥文件 |
-| Git 历史中是否曾出现敏感信息 | ✅ | 首次提交即为清洁状态，只有一个 commit |
+| Git 历史中是否曾出现敏感信息 | ✅ | 首次 `git add` 之前已完成全部脱敏；历史共 6 次提交，无一次包含敏感内容（提交作者统一为账号 noreply 地址） |
 
 > 关键：**敏感信息一旦进入 commit，即使之后删除，历史里仍然存在。** 本项目在第一次 `git add` 之前完成全部脱敏，历史干净。
 
@@ -44,11 +44,12 @@
 | README 中文 | ✅ |
 | README 英文 | ✅ |
 | 文档 18 篇齐全 | ✅ |
-| 内部链接无死链 | 待检查 |
-| 图片可显示 | ✅（相对路径） |
+| 内部链接无死链 | ✅ 脚本遍历全部 `](...)` 相对链接，0 死链 |
+| 图片可显示 | ✅（相对路径，2 张脱敏 PNG） |
 | CHANGELOG | ✅ |
-| CITATION.cff | ✅（作者名待填） |
-| Topics（≤20，小写连字符） | 待设置 |
+| CITATION.cff | ✅ 仓库地址与账号已填（`folio-dev-io`） |
+| Topics（≤20，小写连字符） | ✅ 18 个已设置 |
+| 许可证被 GitHub 识别 | ✅ 侧栏显示 MIT License |
 | Release 说明 | ✅（`.github/RELEASE_NOTES_v1.0.0.md`） |
 
 ## 五、可复现性
@@ -60,11 +61,22 @@
 | 密码不进入命令行 | ✅ | `--ks-pass env:KS_PASS`，日志中 `<redacted>` |
 | 隐私扫描可复跑 | ✅ | `scripts/diagnostics/privacy_scan.py` |
 
-## 六、待用户在发布前确认
+## 六、用户确认记录
 
-- [ ] GitHub 用户名（决定仓库 URL、CITATION 作者、LICENSE 版权人）
-- [ ] 是否同意 **MIT（代码）+ CC BY 4.0（文档）** 的许可证组合
-- [ ] 是否同意仓库名 `kindle-sy69jl-weread`
-- [ ] 是否把仓库设为 Public
+| 项目 | 结果 |
+|---|---|
+| GitHub 用户名 | `folio-dev-io` ✅ 已确认 |
+| 许可证组合 | **MIT（代码）+ CC BY 4.0（文档）** ✅ 已确认 |
+| 仓库名 | `kindle-sy69jl-weread` ✅ 已确认 |
+| 转为 Public | ⏳ 等用户看完全部内容后一次性确认 |
 
-以上四项确认后即可执行发布（阶段 F）。
+## 七、私有暂存状态
+
+| 项目 | 值 |
+|---|---|
+| 仓库地址 | `https://github.com/folio-dev-io/kindle-sy69jl-weread` |
+| 可见性 | Private |
+| 文件数 | 56 |
+| 仓库体积 | < 400 KB |
+| 认证方式 | GitHub CLI 浏览器授权，token 存于 Windows 凭据管理器 |
+| 提交作者 | `folio-dev-io <362910186+folio-dev-io@users.noreply.github.com>` |
