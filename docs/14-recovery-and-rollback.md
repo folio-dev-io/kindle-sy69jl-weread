@@ -4,6 +4,8 @@
 
 本项目没有改任何系统分区，所以"回滚"只是**卸载两个应用 + 恢复两个设置**：
 
+> **前提**：下面命令走 USB ADB，也就是要求启动器已装好并成功恢复了 ADB。如果你刚装完启动器、ADB 还没起来，把命令去掉 `adb` / `adb shell` 前缀，改用 UART console 执行（见 [03](03-uart-connection.md)）。
+
 ```bash
 # 1) 卸载启动器（会丢失 uid 10003 与已授予的权限）
 adb uninstall com.kindleboot.launcher
@@ -69,7 +71,16 @@ adb shell am start -n com.kindleboot.launcher/.HomeActivity
 | 2 | 电脑完全看不到设备 | 设备管理器无 `VID_1949`；Linux `lsusb` 无 1949 |
 | 3 | 等 3 分钟仍无反应 | 计时 |
 
-只有这时才需要拆机、把 UART 焊回去看 u-boot 输出。
+只有这时才值得拆机把 UART 焊回去。
+
+> **UART 能做什么、不能做什么（v1.0.1 明确边界）**
+>
+> - **能**：看到 u-boot 与 kernel 的完整启动日志，判断卡在哪一步；
+> - **能**：系统正常启动后，提供一个 UID 0、但 SELinux 域为 `shell` 的 Android console（受限 root，见 [05 · 1.1](05-android-environment.md)）；
+> - **不能保证**：进入 U-Boot 命令行。本机 autoboot 已开启，可中断窗口极短；且 bootloader 处于锁定状态，即使进入也无法用它执行刷写；
+> - **不能**：修复分区损坏。HAB 校验失败后，UART 只能告诉你"校验失败"，没有任何写入通道。
+>
+> 所以准确的说法是：**UART 是诊断通道，不是救援通道。** 它能回答"死在哪里"，不能回答"怎么修好"。
 
 **下面这些都不算砖**：
 
@@ -117,7 +128,7 @@ APK 用自签名证书。**这个 keystore 丢了会怎样：**
 | 情况 | 恢复方式 | 成本 |
 |---|---|---|
 | App 崩溃/卡死 | 返回键 / 悬浮按钮 / 重启微信读书 | 秒级 |
-| App 装坏（还有串口） | 串口 `pm uninstall` + 重装 | 10 分钟 |
+| App 装坏，但 Android 仍能启动（UART console 可用） | 串口 `pm uninstall` + 重装 | 10 分钟 |
 | App 装坏（无串口，ADB 也来不了） | 拆前框、焊回 UART | 1–2 小时 + 拆机风险 |
 | 系统分区被改坏 | **无法恢复**（HAB 校验失败） | 设备报废 |
 

@@ -76,8 +76,9 @@ androidboot.unlocked_kernel=false androidboot.prod=1
 
 | 项目 | 值 |
 |---|---|
-| Shell 用户 | `uid=2000(shell)`，`context=u:r:shell:s0` |
-| root | **无**。`su` 不存在，`adb root` 不支持 |
+| ADB shell 用户 | `uid=2000(shell)`，`context=u:r:shell:s0` |
+| UART console 用户 | `uid=0(root)`，但 SELinux 域同样是 `u:r:shell:s0`（受限 root，见 [05 · 1.1](05-android-environment.md)） |
+| root | **没有不受限制的 root**。无 `su`，无 Magisk，`adb root` 不支持；UART 的 UID 0 受 shell 域约束，不能 remount `/system` |
 | SELinux | `Enforcing`，`untrusted_app` 域限制严格 |
 | 可用命令 | toybox/busybox 常规集合，`pm`、`am`、`settings`、`dumpsys`、`input` 可用 |
 | 缺失命令 | `cmd`（不存在）、`pm set-home-activity`（不存在） |

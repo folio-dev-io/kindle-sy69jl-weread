@@ -1,9 +1,35 @@
 # 05 · Android 环境与权限边界
 
-## 1. 我们站在哪个域
+> **v1.0.1 修订说明**：早期 README 用"全程 UID 2000 / shell 域"概括了本项目的权限状态，这个说法**只对 USB ADB 成立**。UART console 的 UID 是 0。本版把两条通道分开描述。实测的 `id` 输出、SELinux 行为、属性写入结果均未改动。
+
+## 1. 命令通道与权限边界
+
+### 1.1 两条通道的身份差异
+
+本项目用过两条命令通道，它们的身份**不一样**，不能混为一谈：
+
+| 项目 | UART Console | USB ADB Shell |
+|---|---|---|
+| 接入方式 | 串口 `ttymxc0` @ 115200 | `adb` 协议（USB） |
+| 用户 ID | **uid=0（root）** | **uid=2000（shell）** |
+| SELinux 域 | `u:r:shell:s0` | `u:r:shell:s0` |
+| 可写 `/system` | ❌ 不能（SELinux 拒绝） | ❌ 不能 |
+| 可改 `dalvik.*` 属性 | ❌ 不能（静默丢弃） | ❌ 不能 |
+| 可 `adb root` | 不适用 | ❌ 不能 |
+
+**关键结论：UART console 是"UID 0 + shell 域"的受限 root，不是完整的 root。**
+
+- UID 0 让它能读很多 `/proc`、`/sys` 节点，也能看到完整的启动日志；
+- 但 SELinux 域是 `shell`，不是 `su`/`magisk`，所以 `remount /system`、`setprop dalvik.*`、写 `/data/system/FACTORYMODE` 这些操作**全部被拒绝**；
+- 本项目**没有安装 Magisk、没有 `su`、没有 permissive、没有不受限制的 root ADB**。
+
+这也是为什么第 17 阶段尝试的七条提权路径（`setenforce 0`、`adb root`、`remount /system`、`/sbin/su`、`FACTORYMODE` 等）全部失败——问题不在 UID，在 SELinux 域。
+
+### 1.2 USB ADB 侧的实际身份
+
+`adb shell id` 的实测输出：
 
 ```
-$ adb shell id
 uid=2000(shell) gid=2000(shell) groups=1003(graphics),1004(input),1007(log),
 1011(adb),1015(sdcard_rw),1028(sdcard_r),3001(net_bt_admin),3002(net_bt),
 3003(inet),3006(net_bw_stats) context=u:r:shell:s0
@@ -21,6 +47,8 @@ uid=2000(shell) gid=2000(shell) groups=1003(graphics),1004(input),1007(log),
 1. 调用 `pm` / `am` / `settings` / `input` 等系统命令；
 2. 读写 `/sdcard` 与 `/data/local/tmp`；
 3. 通过 `run-as` 进入 debuggable 应用（本项目未使用）。
+
+> 注意：**上面这些能力在 UART console 上同样受 SELinux 限制**，UID 0 并不会让它们变多。唯一的差别是 UART 能读更多只读节点、能看完整启动日志。
 
 ## 2. 两个"看起来能做、实际做不了"的操作
 
@@ -53,7 +81,7 @@ $ getprop dalvik.vm.dex2oat-filter
 
 常规安装是 `adb install app.apk`，它会把 APK 先推到 `/data/local/tmp`，再由 `pm` 读取。
 
-但本项目在改造期**没有 ADB**（ADB 是后来才打通的），只有串口 shell。串口 shell 无法高效传输 27 MB 文件，而 `pm install` 又需要一个可读路径。
+但本项目在改造期**没有 ADB**（ADB 是后来才打通的），只有串口 console。串口 console 虽然 UID 是 0，但 SELinux 域同样是 `shell`，**写不了 `/data` 的大部分目录**；而且串口本身也无法高效传输 27 MB 文件，`pm install` 又需要一个可读路径。
 
 ### 3.2 突破口：`pm` 原生支持从 stdin 读包
 

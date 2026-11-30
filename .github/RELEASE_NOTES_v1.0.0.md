@@ -1,5 +1,7 @@
 # Kindle SY69JL WeRead E-Ink Reader — Initial Public Release
 
+> **历史文件，保留原样。** 本文件是 v1.0.0 发布时的原始说明。其中关于波形语义（把 `waveform:257` 称作 DU）、dexopt 根因、首次安装顺序的表述，已在 **v1.0.1** 中修正。请以 [RELEASE_NOTES_v1.0.1.md](RELEASE_NOTES_v1.0.1.md) 为准。
+
 **v1.0.0 / launcher v1.9 (versionCode 10) / 2026-11-30**
 
 把一个 Kindle SY69JL 咪咕版改造成开机直入微信读书的专用墨水屏阅读器，全程不刷机、不碰 Fuse、不改 U-Boot 环境。

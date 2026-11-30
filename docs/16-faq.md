@@ -6,7 +6,7 @@
 
 ## 一定要用 1.0.0 版微信读书吗？
 
-是。1.9.9+ 的 `minSdk` 是 23/24，本机是 API 22，`PackageManagerService` 直接拒绝；1.9.3 / 1.9.5 是 `INSTALL_FAILED_DEXOPT`（dex2oat 内存不足）。详见 [07](07-weread-installation.md)、[08](08-dexopt-troubleshooting.md)。
+是。1.9.9+ 的 `minSdk` 是 23/24，本机是 API 22，`PackageManagerService` 直接拒绝；1.9.3 / 1.9.5 是 `INSTALL_FAILED_DEXOPT`（原因判断为 dex2oat 内存不足，未证实）。详见 [07](07-weread-installation.md)、[08](08-dexopt-troubleshooting.md)。
 
 ## 能不能把微信读书换成别的阅读器？
 

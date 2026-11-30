@@ -6,7 +6,7 @@
 
 | 局限 | 性质 | 原因 |
 |---|---|---|
-| 微信读书锁在 1.0.0 | 硬限制 | 更高版本 `minSdk` 或 dexopt 内存过不去（[08](08-dexopt-troubleshooting.md)） |
+| 微信读书锁在 1.0.0 | 硬限制 | 1.9.9+ 被 `minSdk` 硬拒（A 级）；1.9.3 / 1.9.5 是 `INSTALL_FAILED_DEXOPT`，原因判断为 dex2oat 阶段内存不足（B 级，见 [08](08-dexopt-troubleshooting.md)） |
 | 界面比新版简陋 | 副作用 | 1.0.0 本身的界面 |
 | 抽屉/发现页等新功能缺失 | 副作用 | 同上 |
 | 会收到可选更新提示 | 可忍受 | 服务端 `appVersionOutNotice=0`，非强制（[07](07-weread-installation.md)） |
@@ -27,7 +27,7 @@
 
 | 局限 | 性质 | 原因 |
 |---|---|---|
-| 翻页纯 DU（257），残影累积 | 结构 | 系统无自动全刷；Activity 切换才全刷（[11](11-ande-waveform.md)） |
+| 翻页日志固定为 257/0（轻量局部刷新），残影累积 | 结构 | 系统无自动全刷；Activity 切换才全刷（[11](11-ande-waveform.md)） |
 | **未实现自动周期清屏** | 未完成 | 拿不到翻页事件；误触发会打断阅读（[12](12-ghosting-optimization.md)） |
 | 滑动翻页体验差 | 物理 | 中间帧多，单核渲染跟不上 |
 | 图片页残影重 | 物理 | 大面积像素变化 |
@@ -39,7 +39,7 @@
 |---|---|---|
 | TCP ADB 无法开机自启 | 硬限制 | `service.adb.tcp.port` 是 `shell_prop`，应用层写不了 |
 | ADB 依赖启动器存活 | 架构 | 自恢复逻辑在 App 里 |
-| 拆掉 UART 后无最终救援 | 取舍 | 见 [14](14-recovery-and-rollback.md) |
+| 拆掉 UART 后无最终诊断通道 | 取舍 | UART 也只能诊断、不能修复分区损坏（见 [14](14-recovery-and-rollback.md)） |
 | `logcat` 缓冲仅 64 K | 固件 | 开机日志易被冲掉，靠落盘日志补偿 |
 
 ## 5. 开机与电源
@@ -58,6 +58,7 @@
 | 项目 | 状态 |
 |---|---|
 | `dex2oat` 被 lowmemorykiller 击杀的 logcat 直接证据 | 未抓到（结论为 B 级） |
+| EPDC 驱动最终选用的波形、面板实际执行的波形 | 未观测，需 EPDC trace 或示波器（[11 · 2](11-ande-waveform.md)） |
 | UART 电平容限（3.3 V / 5 V） | 未测（C 级） |
 | 长时间（>30 天）稳定性 | 未验证 |
 | 不同批次硬件的兼容性 | 仅一台样机 |

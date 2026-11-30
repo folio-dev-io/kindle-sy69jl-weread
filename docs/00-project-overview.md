@@ -27,13 +27,13 @@ Kindle SY69JL 是亚马逊为中国市场做的"咪咕版"阅读器：硬件是�
 ```
 拆机 → 接 UART（唯一入口）
    ↓
-UART 上拿到 Android shell 域命令执行
+UART 上拿到 Android console（uid 0，但 SELinux 域为 `shell`）
    ↓
 自建 TCP 双通道（命令下行 + 日志上行），解决串口丢字符
    ↓
 pm 流式安装（stdin），绕开 SELinux 无法写文件
    ↓
-装微信读书 1.0.0（1.9.x 因内存不足装不上）
+装微信读书 1.0.0（1.9.9+ 被 minSdk 拒；1.9.3/1.9.5 报 DEXOPT 失败）
    ↓
 写启动器：BOOT_COMPLETED → 桌面 → 微信读书
    ↓
@@ -48,7 +48,7 @@ pm 流式安装（stdin），绕开 SELinux 无法写文件
 
 | 路线 | 为什么放弃 |
 |---|---|
-| 刷第三方 ROM / 内核 | HAB 安全启动 + Bootloader 锁定。U-Boot 校验签名，改一个字节就起不来；UART 只能看，不能救 |
+| 刷第三方 ROM / 内核 | HAB 安全启动 + Bootloader 锁定。U-Boot 校验签名，改一个字节就起不来；UART 能看到启动日志，但进不了 U-Boot 命令行、也无法修复分区 |
 | `fuse override` 绕过启动校验 | 社区有先例，但它改的是熔丝位，不可逆，且属于本项目明令禁止项 |
 | 改 `bootargs` 加 `selinux=permissive` | 需要 `saveenv` 改 U-Boot 环境；改坏即砖，且违反可逆原则 |
 | 直接 `fastboot flash` | 分区锁定，`fastboot` 不接受写入；且没有原厂镜像可回滚 |

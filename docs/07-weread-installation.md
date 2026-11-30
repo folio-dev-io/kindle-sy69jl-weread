@@ -17,16 +17,16 @@
 
 | 版本 | 大小 | minSdk | 结果 | 原因 |
 |---|---|---|---|---|
-| 1.9.3 | 37,399,000 B | 19 | ❌ `INSTALL_FAILED_DEXOPT` | dex2oat 阶段内存不足 |
-| 1.9.5 | — | 19 | ❌ 同上 | 同上，dex 数量更多 |
+| 1.9.3 | 37,399,000 B | 19 | ❌ `INSTALL_FAILED_DEXOPT` | dex2oat 阶段失败；原因判断为内存不足（B 级，见 [08](08-dexopt-troubleshooting.md)） |
+| 1.9.5 | — | 19 | ❌ 同上 | 同上（未单独统计该版本的 dex 数量） |
 | 1.9.9 / 2.1.x | — | **23 / 24** | ❌ `INSTALL_FAILED_OLDER_SDK` | API 22 < minSdk，`PackageManagerService` 直接拒 |
-| **1.0.0** | **27,479,161 B** | **19** | ✅ **成功** | dex 体量小，dex2oat 能在 498 MB 内存内完成 |
+| **1.0.0** | **27,479,161 B** | **19** | ✅ **成功** | 包体比 1.9.3 小约 10 MB，dex2oat 峰值内存更低（B 级解释） |
 
 ### 为什么不是"再试试更高版本"
 
 1.9.9 及以上是 minSdk 硬门槛，**与签名、ABI、内存全都无关**，在 `PackageManagerService` 的版本检查阶段就被拒。不要浪费时间。
 
-1.9.3 / 1.9.5 是内存门槛，理论上可以通过降低 dexopt 强度装进去（`pm.dexopt.install=interpret-only`），但那需要改系统属性，而 `setprop` 在这台机器上被 SELinux 静默拒绝（见 [05 · 2.2](05-android-environment.md)）。
+1.9.3 / 1.9.5 大概率卡在 dexopt 的内存门槛，理论上可以通过降低 dexopt 强度装进去（`pm.dexopt.install=interpret-only`），但那需要改系统属性，而 `setprop` 在这台机器上被 SELinux 静默拒绝（见 [05 · 2.2](05-android-environment.md)）。
 
 **结论：在这台机器上，1.0.0 是唯一可行的版本。** 详见 [08](08-dexopt-troubleshooting.md)。
 

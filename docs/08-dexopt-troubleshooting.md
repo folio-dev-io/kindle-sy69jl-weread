@@ -1,4 +1,6 @@
-# 08 · `INSTALL_FAILED_DEXOPT` 的真实根因
+# 08 · `INSTALL_FAILED_DEXOPT` 故障复盘与原因判断
+
+> **v1.0.1 修订说明**：本页原标题为"真实根因"，把"dex2oat 内存不足"写成了已证实的结论。实际上那一环只有间接证据（内存快照 + 失败阶段），没有 `lowmemorykiller` 的击杀日志。本版改称"原因判断"，并按"已确定 / 主流解释 / 未排除"三层重写第 3 节。安装失败码、包体大小、耗时等实测数据全部保留。
 
 ## 1. 现象
 
@@ -22,25 +24,49 @@ Failure [INSTALL_FAILED_DEXOPT: Package couldn't be installed in
 | ABI 不匹配 | 同为 armeabi-v7a | 排除 |
 | APK 损坏 | 电脑端 `aapt dump badging` 正常 | 排除 |
 
-## 3. 真实根因：dex2oat 阶段内存不足
+## 3. 原因判断：dex2oat 阶段内存不足（B 级）
 
-关键证据是安装瞬间的内存快照：
+### 3.1 已经确定的事实（A 级）
 
-```
-Mem: 509944 total, free 13416
-```
+| 事实 | 数据 / 证据 |
+|---|---|
+| 失败发生在 dexopt 阶段 | `Failure [INSTALL_FAILED_DEXOPT: ... Failed to extract dex]` |
+| 安装瞬间整机只剩约 13 MB 空闲 | `Mem: 509944 total, free 13416`（安装时快照） |
+| 1.9.3 包体 37,399,000 B、19 个 dex | 见 [07](07-weread-installation.md) 的安装记录表 |
+| 1.0.0 包体 27,479,161 B、19 个 dex | 同上 |
+| 1.0.0 在 116.76 秒内装完 | `Success: streamed 27479161 bytes` |
 
-**整机只剩 13 MB 空闲内存。**
+> 注意：**1.9.3 与 1.0.0 的 dex 数量相同（都是 19 个）**，差异在总体积与单个 dex 的体积。所以"dex 数量少"不能解释 1.0.0 为什么能装，能解释的只有"总量更小、峰值内存更低"。本项目早期文档曾写过"1.9.3 有 11+ 个 dex"，那个数字不准确，v1.0.1 已按安装记录更正。
 
-`INSTALL_FAILED_DEXOPT` 发生在 `dex2oat` 阶段：`pm` 会 fork 一个 `dex2oat` 子进程，对 APK 里的每个 dex 做 AOT 编译。1.9.3 有 11+ 个 dex，编译过程需要：
+### 3.2 主流解释：dex2oat 被 lowmemorykiller 杀掉（B 级）
+
+`INSTALL_FAILED_DEXOPT` 发生时，`pm` 会 fork 一个 `dex2oat` 子进程对 APK 内的 dex 做 AOT 编译。1.9.3 需要：
 
 - 子进程自身的内存；
 - 每个 dex 的中间表示；
 - 输出 oat 文件的缓冲。
 
-在 498 MB 总内存、日常只剩 13 MB 余量的机器上，`dex2oat` 会被 **lowmemorykiller** 杀掉，`pm` 看到子进程异常退出，就返回 `INSTALL_FAILED_DEXOPT`。
+在 498 MB 总内存、安装瞬间只剩 13 MB 余量的条件下，`dex2oat` 很可能被 **lowmemorykiller** 杀掉；`pm` 看到子进程异常退出，就返回 `INSTALL_FAILED_DEXOPT`。
 
-> 证据等级说明：内存快照是 A 级；"lowmemorykiller 杀掉了 dex2oat"这一环是 B 级——它能完整解释现象，但本项目**没有抓到 `logcat` 里 `lowmemorykiller` 的击杀记录**（64K 日志缓冲 + 安装期间日志洪峰，记录已丢失）。要升级为 A 级，需要在安装瞬间用 TCP 日志通道持续抓 `logcat | grep -E "dex2oat|lowmemorykiller"`。
+**为什么只算 B 级**：本项目**没有抓到 `logcat` 里 lowmemorykiller 的击杀记录**（`ro.logd.size=64K`，安装期间日志洪峰把记录冲掉了）。这个模型能完整解释现象，但没有直接证据，也没有排除竞争解释。
+
+要升级为 A 级，需要在安装瞬间用 TCP 日志通道持续抓：
+
+```sh
+logcat | grep -E "dex2oat|lowmemorykiller|ActivityManager.*Killing"
+```
+
+### 3.3 没有被排除的其他解释
+
+| 解释 | 支持证据 | 反对证据 | 状态 |
+|---|---|---|---|
+| `dex2oat` 被 lowmemorykiller 杀掉 | 内存快照只剩 13 MB；失败点确在 dexopt | 无击杀日志 | **主流解释，未证实** |
+| `dex2oat` 编译超时，被上层判失败 | 单核 792 MHz，编译 37 MB 很慢 | 无超时相关日志 | 未排除 |
+| `dex2oat` 内部错误（方法数 / 编译器限制） | `Failed to extract dex` 的措辞 | 1.0.0 同一构建链可装 | 可能性低，未排除 |
+| 流式传输中断导致包不完整 | — | 两次写入均 `write_rc=0`，字节数与源文件一致 | **已排除** |
+| 磁盘空间不足 | — | `df /data` 剩余数 GB | **已排除** |
+
+> 判断纪律：一个能解释所有已知现象的模型，不等于已排除所有竞争模型的根因结论。**"内存不足"是本项目认为最可能、也最有操作指导意义的解释，但它不是已证实的根因。**
 
 ## 4. 为什么不能靠"降低编译强度"绕开
 
@@ -70,7 +96,7 @@ $ getprop dalvik.vm.dex2oat-filter
 
 ## 5. 最终解法：换一个更小的包
 
-1.0.0 只有 27,479,161 B，dex 数量少，`dex2oat` 峰值内存落在可用范围内，**116.76 秒装完**。
+1.0.0 只有 27,479,161 B，比 1.9.3 小约 10 MB，`dex2oat` 的峰值内存需求相应更低，**116.76 秒装完**。
 
 ```
 Success: streamed 27479161 bytes
