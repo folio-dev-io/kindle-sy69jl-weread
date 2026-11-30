@@ -76,6 +76,8 @@ def scan(root, allow_email=False):
                                 text = m.group(0)
                                 if name == "EMAIL" and allow_email:
                                     continue
+                                if name == "EMAIL" and text.lower().endswith("@users.noreply.github.com"):
+                                    continue   # GitHub 官方匿名提交地址，设计上即公开
                                 if name == "ADB_KEY" and (rel == ".gitignore" or fn == "privacy_scan.py"):
                                     continue   # 忽略规则/扫描器自身会包含该关键字
                                 if name in ("PRIVATE_IP", "MAC") and is_allowed(line, text):
